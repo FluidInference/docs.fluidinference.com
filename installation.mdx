@@ -7,40 +7,50 @@ description: Add FluidAudio to your Swift project.
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/FluidInference/FluidAudio.git", from: "0.7.9"),
+    .package(url: "https://github.com/FluidInference/FluidAudio.git", from: "0.18.5"),
 ],
 ```
 
 ### Choosing a Product
 
-FluidAudio provides two library products:
-
-- **`FluidAudio`** (default) — Core functionality: ASR, diarization, VAD. Lightweight, no GPL dependencies.
-- **`FluidAudioTTS`** — Text-to-Speech (Kokoro). Includes ESpeakNG framework (GPL-3.0). Only bundled if you explicitly add it.
+FluidAudio provides one library product, `FluidAudio`, which covers ASR, diarization, VAD and TTS.
 
 **In Package.swift:**
 
 ```swift
-// Core features only (no GPL dependencies):
 .product(name: "FluidAudio", package: "FluidAudio")
-
-// Add TTS support (includes GPL ESpeakNG):
-.product(name: "FluidAudioTTS", package: "FluidAudio")
 ```
 
 **In Xcode:**
 
 1. File > Add Package Dependencies
 2. Enter the FluidAudio repository URL
-3. Select your desired product (`FluidAudio` or `FluidAudioTTS`)
+3. Select the `FluidAudio` product
 4. Add to your app target
+
+### Package traits
+
+With Swift 6.2+ (Xcode 26+), FluidAudio exposes three package traits. All three are on by default. Turn off the subsystems your app never uses to shrink the build:
+
+| Trait | Covers |
+|-------|--------|
+| `TTS` | All text-to-speech backends (such as Kokoro, PocketTTS and LuxTTS) and their bundled G2P resources |
+| `Diarizer` | Speaker diarization (pyannote, Sortformer, LS-EEND, Nemotron 3) |
+| `NemoTextProcessing` | Bundled NeMo text-normalization engine used by TTS frontends and ITN |
+
+```swift
+.package(url: "https://github.com/FluidInference/FluidAudio.git", from: "0.18.5", traits: [])            // ASR + VAD only
+.package(url: "https://github.com/FluidInference/FluidAudio.git", from: "0.18.5", traits: ["Diarizer"])  // ASR + VAD + diarization
+```
+
+`traits: []` turns off all three. Older toolchains always build everything.
 
 ## CocoaPods
 
 We recommend using [cocoapods-spm](https://github.com/trinhngocthuyen/cocoapods-spm) for better SPM integration, but you can also use the podspec:
 
 ```ruby
-pod 'FluidAudio', '~> 0.7.8'
+pod 'FluidAudio', '~> 0.18.5'
 ```
 
 ## Other Frameworks

@@ -108,13 +108,13 @@ CoreML matches MLX speed with 55% less peak RAM. PocketTTS benchmarks coming soo
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/FluidInference/FluidAudio.git", from: "0.7.7"),
+    .package(url: "https://github.com/FluidInference/FluidAudio.git", from: "0.18.5"),
 ],
 targets: [
     .target(
         name: "YourTarget",
         dependencies: [
-            .product(name: "FluidAudioWithTTS", package: "FluidAudio")
+            .product(name: "FluidAudio", package: "FluidAudio")
         ]
     )
 ]
